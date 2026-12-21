@@ -1,13 +1,59 @@
-# StudyForge
+# StudyForge 2.0
 
-An offline revision queue for Class 12 students. Open index.html in a desktop browser or serve this folder with python3 -m http.server 8000 and visit http://localhost:8000. No external libraries or accounts required.
+An open-source study companion designed to help
+students plan, focus, revise and track their
+academic progress.
 
-Add your own questions. Again keeps a question due and resets its interval. Got it schedules reviews after 1, 3, 7, 14 and then 30 days. The timer is visual only. Switching modes resets it. Browser storage is local to the device and origin. Clearing site data removes the queue. File previews may block scripts or storage.
+## Live Demo
 
-## Manual test
+https://endcosmoszdz.github.io/StudyForge/
 
-Add two questions. Choose Again on the first and check that it moves behind the second. Choose Got it on the second, refresh and check that only one remains due. Switch to break mode and check that the display reads 05:00.
+## Features
+
+- Customizable Pomodoro timer
+- Spaced repetition flashcards
+- Study analytics and progress charts
+- Exam countdown
+- Calendar and task management
+- Chapter progress tracking
+- Smart revision scheduling
+- Marks and target calculator
+- English and Hindi interface
+- Dark and light themes
+- JSON backup and restoration
+- CSV study history export
+- Browser-local data storage
+
+## Technology
+
+- HTML5
+- CSS3
+- Vanilla JavaScript
+- LocalStorage
+
+## Privacy
+
+Study data is stored locally in the browser.
+No account or external database is required.
+
+## Getting Started
+
+Open index.html in a modern browser or visit
+the live demo.
 
 ## Contributing
 
-Report issues with browser version, reproduction steps and expected behaviour. Keep changes offline-compatible and test at mobile widths. This initial prototype was generated with AI assistance.
+Contributions, bug reports and feature
+suggestions are welcome.
+
+## Development
+
+Developed with AI assistance.
+
+## License
+
+MIT License.
+
+## Maintainer
+
+Zaid Shaikh (@endcosmoszdz)
