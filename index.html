@@ -1,81 +1,242 @@
-<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>StudyForge • Review desk</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover"><title>StudyForge 2 • Student desk</title>
 <style>
-*{box-sizing:border-box}body{background:#101617;color:#eff6ef;font:16px system-ui;margin:5vh auto;padding:0 18px;max-width:760px}
-header,section,article,form{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header{justify-content:space-between;font-weight:700}
-small,p{color:#afc4bd}small{letter-spacing:1px}h1{font-size:clamp(30px,6vw,46px);margin:36px 0 6px}
-section,article{background:#1b2627;border:1px solid #354445;padding:18px;border-radius:18px;margin:12px 0}
-section{background:linear-gradient(115deg,#214740,#172928);margin:26px 0}
-strong{font:500 42px monospace;margin-right:auto}button,input,select{padding:12px;border-radius:11px;border:1px solid #48605b;background:#182422;color:inherit;font:inherit;min-width:0}
-button{cursor:pointer}button:first-of-type{background:#c2f99a;color:#132312;font-weight:650}
-input,article div{flex:1 1 170px;overflow-wrap:anywhere}article small{display:block;margin-bottom:6px;color:#b5dcce}form{margin-bottom:24px}
+*{box-sizing:border-box}body{--bg:#0b0c12;--panel:#16171f;--edge:#292b37;--ink:#f7f7fc;--sub:#aaaec0;--accent:#c1b2ff;--mint:#80e6c4;color-scheme:dark;margin:auto;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;max-width:1080px;padding:22px 4vw calc(122px + env(safe-area-inset-bottom))}
+body.light{--bg:#f3f4f9;--panel:white;--edge:#dedfe9;--ink:#191925;--sub:#62657b;--accent:#5942bc;--mint:#097059;color-scheme:light}
+header,.row,nav,.tabs{display:flex;align-items:center;gap:9px;flex-wrap:wrap}header{font-size:20px;letter-spacing:-.8px;font-weight:750;margin-bottom:28px}header svg{color:var(--accent)}svg{vertical-align:middle;flex-shrink:0}button,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--edge);background:var(--panel);min-width:0;border-radius:13px;padding:10px 13px;max-width:100%}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font-size:14px;font-weight:600;transition:transform .18s,background .2s;min-height:42px}button:hover{border-color:var(--accent)}button:active{transform:scale(.95)}button.on,.primary{background:var(--accent);color:var(--bg);border-color:transparent}button.icon{width:42px;padding:0;border-radius:50%}button.flat{background:transparent;border:0;color:var(--accent);padding:5px}input,select,textarea{font-size:16px;width:100%;background:var(--bg)}textarea{resize:vertical;min-height:110px}label{display:block;margin:12px 0;color:var(--sub);font-size:13px}label>*{color:var(--ink);margin-top:5px}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,45px);letter-spacing:-1.6px;line-height:1.2}h2{font-size:19px;letter-spacing:-.5px}p,small,.muted{color:var(--sub)}small{font-size:13px}.cap{font-weight:650;text-transform:uppercase;letter-spacing:1.7px;font-size:11px;color:var(--sub)}.grow{flex:1;min-width:0}main{animation:enter .3s ease-out}section,article,details{background:var(--panel);border:1px solid var(--edge);padding:19px;border-radius:23px;margin:14px 0;overflow-wrap:anywhere}article{padding:15px;border-radius:17px}summary{cursor:pointer;font-weight:650}.grid,.split,.stats{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.grid>*,.stats>*{margin:0}.stats b{display:block;font-size:clamp(21px,4vw,31px);letter-spacing:-1px;font-variant-numeric:tabular-nums}.stats article{padding:13px}.stats small{font-size:12px}.split{align-items:start;grid-template-columns:1.6fr 1fr}.hero{position:relative;isolation:isolate;overflow:hidden;background:#272849;color:white;border:0;padding:24px;min-height:265px;display:flex;flex-direction:column;justify-content:space-between}.hero>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.hero .cap{color:#efeaff}.hero button,.hero select{background:#15152d80;border-color:#ffffff40;color:white;backdrop-filter:blur(14px);width:auto}.hero button.icon{width:42px}.hero option{background:#232440}.hero button.primary{background:white;color:#19182e}.time{font-size:clamp(57px,10vw,86px);font-weight:550;letter-spacing:-4px;line-height:1.14;font-variant-numeric:tabular-nums}.sun{animation:rise 8s infinite ease-in-out alternate}.bar{height:7px;background:var(--edge);border-radius:10px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--accent);border-radius:10px;animation:fill .55s ease-out;transform-origin:left}.line{border-top:1px solid var(--edge);padding:13px 0}.line:last-child{padding-bottom:0}.tag{color:var(--accent);font-weight:600;font-size:12px}.tabs{margin:18px 0 12px;gap:7px}.tabs button{border-radius:22px;padding:8px 12px}.pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0}.done{text-decoration:line-through;color:var(--sub)}nav{position:fixed;z-index:3;bottom:calc(14px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(94%,550px);border-radius:26px;border:1px solid var(--edge);padding:6px;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(20px);box-shadow:0 8px 32px #0003;gap:2px}nav button{background:none;border:0;color:var(--sub);flex:1;flex-direction:column;gap:3px;font-size:11px;padding:8px 1px;border-radius:20px}nav button.active{color:var(--accent);background:color-mix(in srgb,var(--accent) 13%,transparent)}
+dialog{background:var(--panel);color:var(--ink);border:1px solid var(--edge);border-radius:25px;width:min(92vw,480px);padding:20px;max-height:87dvh}dialog::backdrop{background:#050613aa;backdrop-filter:blur(5px)}dialog[open]{animation:enter .22s}#toast{position:fixed;z-index:6;top:14px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:12px 18px;max-width:90%;width:max-content}#warn{color:#f88}.chart{display:flex;align-items:end;gap:6px;height:158px;margin:15px 0}.chart div{text-align:center;flex:1;font-size:11px;color:var(--sub)}.chart i{display:block;background:var(--accent);border-radius:7px;margin:5px auto;max-width:36px;min-height:3px}.chart div:last-child i{background:var(--mint)}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;margin:10px 0}.cal button{padding:4px;font-size:13px}.cal .dot{box-shadow:inset 0 -3px var(--mint)}body.zen header,body.zen nav,body.zen main>:not(.hero){display:none}body.zen .hero{min-height:85dvh;justify-content:center;gap:36px;align-items:center;text-align:center}.zen .hero .row{justify-content:center}
+@keyframes fill{from{transform:scaleX(0)}}@keyframes enter{from{transform:translateY(7px);opacity:.3}}@keyframes rise{to{transform:translateY(-7px)}}
+@media(max-width:730px){.split,.grid{display:block}.grid>*{margin:12px 0}.split>div>section:first-child{margin-top:14px}.hero{padding:18px}section{padding:16px}header{margin-bottom:20px}.stats article{padding:11px}.row{gap:7px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-<header><span>◩ &nbsp;StudyForge</span><small>CLASS 12 / REVISION</small></header>
-<h1>What can you recall?</h1>
-<p>Try a question without notes. Rate your answer to schedule the next review.</p>
-<section><strong id="clock">25:00</strong><button id="start">Start</button><button id="reset">Reset</button><button id="mode">5 min break</button></section>
-<form id="add"><select aria-label="Subject" id="subject"><option>Chemistry<option>Physics<option>Biology<option>Maths<option>Hindi<option>English</select>
-<input id="topic" aria-label="Question" placeholder="Add a topic or past question" required maxlength="300"><button>+ Add</button></form>
-<b id="count"></b><main></main><p id="storage">Saved in this browser only.</p>
+<header></header><div id=warn role=alert></div><main></main><nav></nav><dialog></dialog><div hidden id=toast role=status></div>
 <script>
-const $=id=>document.getElementById(id)
-let cards=[]
-function warn(){$('storage').textContent='Storage unavailable. Changes may be lost when you close this page.'}
-try{cards=JSON.parse(localStorage.studyforge||'[]')}catch{warn()}
-function day(offset=0){
- const d=new Date()
- d.setDate(d.getDate()+offset)
- return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
-}
-function save(){
- try{localStorage.studyforge=JSON.stringify(cards)}catch{warn()}
- render()
-}
-$('add').onsubmit=e=>{
- e.preventDefault()
- const q=$('topic').value.trim()
- if(!q)return
- cards.push({q,subject:$('subject').value,due:day(),level:0})
- $('topic').value=''
- save()
-}
+'use strict'
+const $=s=>document.querySelector(s), dialog=$('dialog'), key='studyforge.v2'
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const icons={
+logo:'M3 18 9 6h5L8 18z M11 18l6-12h5l-6 12z',home:'M3 10 12 3l9 7v10h-6v-6H9v6H3z',plan:'M3 5h18v16H3z M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5',review:'M3 6l15-3 2 4M5 9h16v12H5z M9 13h8m-8 4h5',stats:'M4 20V10M12 20V4M20 20V8',tools:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',settings:'M3 7h4m4 0h10M7 5h4v4H7zM3 17h10m4 0h4m-8-2h4v4h-4z',sun:'M12 7a5 5 0 1 0 .01 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',reset:'M4 11a8 8 0 1 1 2 7M4 5v6h6',expand:'M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6',plus:'M5 12h14M12 5v14',edit:'M4 16 17 3l4 4L8 20l-5 1zM14 6l4 4',close:'M5 5l14 14M5 19 19 5',check:'M4 12l5 5L20 6',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6'}
+const ico=n=>'<svg width="21" height="21" viewBox="0 0 24 24" fill="'+(n==='logo'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[n]+'"/></svg>'
+const subjects=['Chemistry','Physics','Biology','Maths','Hindi','English'], hindi=['रसायन विज्ञान','भौतिकी','जीवविज्ञान','गणित','हिन्दी','अंग्रेज़ी']
+const kinds=['Task','Chapter','Exam','Note','Score','Card'], kHi=['काम','अध्याय','परीक्षा','नोट','अंक','कार्ड']
+const pad=n=>String(n).padStart(2,'0'), date=(n=0,d=new Date())=>{d.setDate(d.getDate()+n);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())},today=()=>date(),days=d=>Math.round((Date.parse(d)-Date.parse(today()))/86400000)
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9)
+let db={v:2,items:[],logs:[],goal:100,focus:25,short:5,long:15,lang:false,light:false,name:'',sound:true,subject:0,clock:null}
+let blocked=false
+try{
+ const raw=localStorage.getItem(key)
+ if(raw)Object.assign(db,JSON.parse(raw))
+ else db.items=JSON.parse(localStorage.getItem('studyforge')||'[]').map(c=>({id:uid(),k:5,s:Math.max(0,subjects.indexOf(c.subject)),title:c.q,d:c.due,level:c.level,body:'',p:1}))
+}catch{blocked=true}
+const L=(a,b)=>db.lang?b:a,sub=s=>L(subjects,hindi)[s],kind=k=>L(kinds,kHi)[k]
+function save(){try{if(blocked)throw Error();localStorage.setItem(key,JSON.stringify(db))}catch{$('#warn').textContent=L('Storage unavailable. Export a backup before leaving.','डेटा सेव नहीं हुआ। बैकअप लें।')}}
+const format=d=>new Date(d+'T12:00').toLocaleDateString(L('en-IN','hi-IN'),{month:'short',day:'numeric'})
+let page=0,tab=0,filter=-1,sort=0,query='',status=0,month=0,chosen='',mode=0,zen=false,notice,deck=[],flipped=false,session=0,statPeriod=7
+const list=k=>db.items.filter(i=>i.k===k), due=i=>!i.done&&i.d<=today(), byDate=(a,b)=>a.d.localeCompare(b.d)||b.p-a.p
+const sum=a=>a.reduce((x,y)=>x+y,0), log=(n,d=today())=>sum(db.logs.filter(l=>l.d===d&&l.kind===n).map(l=>l.value))
+const btn=(t,f,c='')=>'<button type=button class="'+c+'" onclick="'+f+'">'+t+'</button>'
+const icon=(n,f,t)=>'<button type=button class=icon aria-label="'+esc(t)+'" title="'+esc(t)+'" onclick="'+f+'">'+ico(n)+'</button>'
+const bar=n=>'<div class=bar><i style="width:'+Math.min(100,Math.max(0,n))+'%"></i></div>'
+const options=(arr,v)=>arr.map((x,i)=>'<option value="'+i+'" '+(i==v?'selected':'')+'>'+esc(x)+'</option>').join('')
+const subjectOpts=v=>options(L(subjects,hindi),v)
+const stats=a=>'<div class=stats>'+a.map(([x,y])=>'<article><small>'+x+'</small><b>'+y+'</b></article>').join('')+'</div>'
+function toast(t){clearTimeout(notice);$('#toast').textContent=t;$('#toast').hidden=false;notice=setTimeout(()=>$('#toast').hidden=true,3000)}
+function pop(title,html){dialog.innerHTML='<div class=row><h2 class=grow>'+title+'</h2>'+icon('close','dialog.close()',L('Close','बंद'))+'</div>'+html;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
+function resetView(){query='';status=0;filter=-1;chosen='';sort=0;deck=[]}
+function go(n,t=0){page=n;tab=t;resetView();render();scrollTo(0,0)}
 function render(){
- const main=document.querySelector('main')
- main.replaceChildren()
- $('count').textContent=cards.filter(c=>c.due<=day()).length+' due today or overdue · '+cards.length+' total'
- if(!cards.length)main.innerHTML='<p>Try adding “How do molarity and molality differ?”</p>'
- for(const c of cards.sort((a,b)=>a.due.localeCompare(b.due))){
-  const row=document.createElement('article')
-  row.innerHTML='<div><small></small></div>'
-  row.querySelector('small').textContent=c.subject+' / '+(c.due<=day()?'Due now':c.due)
-  row.firstChild.append(c.q)
-  function button(label,action){
-   const b=document.createElement('button')
-   b.textContent=label
-   b.onclick=()=>{action();save()}
-   row.append(b)
-  }
-  if(c.due<=day()){
-   const gap=[1,3,7,14,30][c.level]
-   button('Got it · '+gap+'d',()=>{c.due=day(gap);c.level=Math.min(4,c.level+1)})
-   button('Again',()=>{c.level=0;cards.push(...cards.splice(cards.indexOf(c),1))})
-  }
-  button('Remove',()=>{if(confirm('Remove this question?'))cards.splice(cards.indexOf(c),1)})
-  main.append(row)
+ document.documentElement.lang=L('en','hi');document.body.className=(db.light?'light ':'')+(zen?'zen':'')
+ $('header').innerHTML=ico('logo')+'StudyForge<span class=grow></span>'+icon('search','searchAll()',L('Search','खोज'))+icon('sun','db.light=!db.light;save();render()',L('Theme','थीम'))+icon('settings','settings()',L('Settings','सेटिंग्स'))
+ $('nav').innerHTML=['home','plan','review','stats','tools'].map((n,i)=>btn(ico(n)+L(['Today','Plan','Review','Insights','Tools'],['आज','योजना','दोहराएँ','आँकड़े','साधन'])[i],'go('+i+')',page===i?'active':'')).join('')
+ $('main').innerHTML=[home,planner,review,insights,tools][page]();paintClock()
+}
+function sky(){return `<svg viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true"><defs>
+<linearGradient id="sky" x2=".15" y2="1"><stop stop-color="#34327a"/><stop offset=".47" stop-color="#8970cb"/><stop offset=".78" stop-color="#ffae92"/><stop offset="1" stop-color="#ffda9d"/></linearGradient>
+<linearGradient id="shade"><stop stop-color="#171636" stop-opacity=".8"/><stop offset=".8" stop-color="#1c1640" stop-opacity="0"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h600v300H0z"/>
+${Array.from({length:52},(_,i)=>'<circle fill="white" opacity=".65" cx="'+i*137%600+'" cy="'+i*i*23%134+'" r="'+(.45+i%3*.38)+'"/>').join('')}
+<path d="M0 200 90 144 141 172 211 129 278 183 369 146 429 176 540 116 600 154V300H0" fill="#8972b2"/>
+<path d="M0 179 98 124 149 143 181 126 260 176 330 161 417 206 467 188 510 159 560 166 600 130V300H0" fill="#615598"/>
+<path d="M0 163 120 185 210 159 296 196 381 223 463 214 548 181 600 178V300H0" fill="#403d76"/>
+<path d="M0 185Q170 185 350 244T600 198V300H0" fill="#27264d"/>
+<path d="M600 186Q520 225 408 255T0 246V300H600" fill="#191a39"/>
+<path fill="url(#shade)" d="M0 0h600v300H0z"/></svg><div class=sun style="position:absolute;z-index:-1;right:14%;top:30%;width:min(15%,80px);aspect-ratio:1;border-radius:50%;background:linear-gradient(#fff5cc,#ffb58d);box-shadow:0 0 50px #ffc38799"></div>`}
+const mins=()=>[db.focus,db.short,db.long][mode]
+function hero(){return '<section class=hero>'+sky()+'<div class=row><select aria-label="Timer" onchange="changeMode(+this.value)">'+options(L(['Focus','Short break','Long break'],['पढ़ाई','छोटा विराम','लंबा विराम']),mode)+'</select><span class=grow></span>'+icon('expand','zen=!zen;render()',L('Focus view','पूरा स्क्रीन'))+'</div><div><div class=time id=time></div><span class=cap>'+L('Session','सत्र')+' '+(db.logs.filter(l=>l.d===today()&&l.timer).length+1)+'</span></div><div class=row>'+btn('','toggleClock()','primary play')+icon('reset','resetClock()',L('Reset','रीसेट'))+'<select style="max-width:43%" aria-label="Subject" onchange="db.subject=+this.value;save()" '+(db.clock?'disabled':'')+'>'+subjectOpts(db.subject)+'</select></div></section>'}
+function left(){let c=db.clock;return !c?mins()*60:c.end?Math.max(0,Math.ceil((c.end-Date.now())/1000)):c.left}
+function paintClock(){let n=left();if($('#time')){$('#time').textContent=pad(Math.floor(n/60))+':'+pad(n%60);$('.play').textContent=db.clock?.end?L('Pause','रोकें'):db.clock?L('Resume','जारी रखें'):L('Start','शुरू')}}
+let audio
+function toggleClock(){
+ try{audio??=new AudioContext();audio.resume()}catch{}
+ const n=left();if(!n)return tick()
+ db.clock={mode,left:n,end:db.clock?.end?0:Date.now()+n*1000,total:db.clock?.total||mins()};save();render()
+}
+function resetClock(){db.clock=null;save();render()}
+function changeMode(m){if(!db.clock||confirm(L('Reset current timer?','टाइमर फिर शुरू करें?'))){mode=m;resetClock()}else render()}
+let last=today()
+function tick(){
+ if(db.clock?.end&&left()===0){
+ let c=db.clock
+ if(!mode)db.logs.push({s:db.subject,d:date(0,new Date(c.end)),value:c.total,kind:'focus',timer:true})
+ db.clock=null;mode=mode?0:db.logs.filter(l=>l.timer&&l.d===today()).length%4?1:2
+ save();render();toast(L('Session complete','सत्र पूरा'))
+ if(audio&&db.sound){let o=audio.createOscillator(),g=audio.createGain();g.gain.value=.08;o.connect(g).connect(audio.destination);o.start();o.stop(audio.currentTime+.4)}
+ }
+ if(last!==today()){last=today();render()}
+ paintClock()
+}
+const call=(fn,id)=>fn+"('"+id+"')",find=id=>db.items.find(i=>i.id===id)
+function home(){
+ const tasks=list(0).filter(i=>!i.done).sort(byDate), cards=list(5).filter(due), exams=list(2).filter(i=>days(i.d)>=0).sort(byDate),x=exams[0],m=log('focus')
+ return '<div class=cap>'+new Date().toLocaleDateString(L('en-IN','hi-IN'),{weekday:'long',month:'long',day:'numeric'})+'</div><div class=row><h1 class=grow>'+L('Today','आज')+(db.name?', '+esc(db.name):'')+'</h1>'+btn(ico('plus')+L('Add','जोड़ें'),'quick()','primary')+'</div>'+hero()+
+ stats([[L('Focus · min','पढ़ाई · मिनट'),m],[L('Reviews due','बाकी कार्ड'),cards.length],[L('Tasks due','बाकी काम'),tasks.filter(due).length]])+
+ '<div class=split><div><section><div class=row><h2 class=grow>'+L('Up next','अगला काम')+'</h2>'+btn(L('Plan →','योजना →'),'go(1)','flat')+'</div>'+
+ (tasks.slice(0,3).map(row).join('')||'<p>'+L('Choose one small goal for your next session.','अगले सत्र के लिए एक लक्ष्य चुनें।')+'</p>'+btn('+ '+L('Add a task','काम जोड़ें'),'edit(0)','flat'))+
+ '</section><section><h2>'+L('Quick recall','अभ्यास')+'</h2><p class=pre>'+esc(cards[0]?.title||L('Build a deck from questions you find difficult.','कठिन सवालों से कार्ड बनाएँ।'))+'</p>'+btn(cards.length?L('Review now','दोहराएँ'):L('Open cards','कार्ड खोलें'),'go(2)','primary')+'</section></div><div><section><div class=row><h2 class=grow>'+L('Daily goal','दैनिक लक्ष्य')+'</h2>'+btn(m+' / '+db.goal+' min','settings()','flat')+'</div>'+bar(m/db.goal*100)+
+ btn('+ '+L('Log study time','समय दर्ज करें'),'manual()','flat')+'</section><section><span class=cap>'+L('Next exam','अगली परीक्षा')+'</span><h2>'+(x?esc(x.title):L('Set a countdown','तारीख चुनें'))+'</h2>'+btn(x?format(x.d)+' · '+days(x.d)+L(' days',' दिन'):L('Add exam →','परीक्षा जोड़ें →'),x?'go(1,2)':'edit(2)','flat')+'</section></div></div>'
+}
+function quick(){pop(L('Quick add','जोड़ें'),'<div class=tabs>'+kinds.map((_,i)=>btn('+ '+kind(i),'edit('+i+')')).join('')+'</div>')}
+const field=(label,name,v='',type='text',attr='')=>'<label>'+label+'<input name="'+name+'" value="'+esc(v)+'" type="'+type+'" '+attr+' required></label>'
+const select=(label,name,html)=>'<label>'+label+'<select name="'+name+'">'+html+'</select></label>'
+const submit=()=>'<button class=primary>'+L('Save','सेव करें')+'</button>'
+const dateField=d=>field(L('Date','तारीख'),'d',d,'date','min="1900-01-01" max="2200-12-31"')
+const num=(title,name,v,max=9999)=>field(title,name,v,'number','min=1 max='+max)
+const formData=f=>Object.fromEntries(new FormData(f))
+function edit(k,id='',clone=false){
+ const i=find(id)||{s:db.subject,d:chosen||today(),p:1}
+ pop(kind(k),'<form id=entry>'+select(L('Subject','विषय'),'s',subjectOpts(i.s))+field(k===5?L('Question','प्रश्न'):L('Title','शीर्षक'),'title',i.title,'text','maxlength=300')+
+ dateField(i.d)+(k===0?num(L('Estimated minutes','अनुमानित मिनट'),'minutes',i.minutes||25,1440)+select(L('Repeat','दोहराव'),'repeat',options(L(['Once','Daily','Weekly'],['एक बार','रोज़','साप्ताहिक']),i.repeat||0)):'')+
+ (k===4?field(L('Marks obtained','प्राप्तांक'),'score',i.score,'number','min=0 step=any')+field(L('Maximum marks','पूर्णांक'),'max',i.max||80,'number','min=1 step=any'):select(L('Priority','प्राथमिकता'),'p',options(L(['Low','Normal','High'],['कम','सामान्य','अधिक']),i.p)))+
+ '<label>'+ (k===5?L('Answer or hint (optional)','उत्तर या संकेत'):L('Notes (optional)','नोट्स'))+'<textarea name=body maxlength=20000>'+esc(i.body)+'</textarea></label><div class=row>'+submit()+(id&&!clone?btn(L('Duplicate','कॉपी'),'edit('+k+",'"+id+"',true)")+btn(L('Delete','हटाएँ'),call('removeItem',id)):'')+'</div></form>')
+ $('#entry').onsubmit=e=>{
+ e.preventDefault();let a=formData(e.target)
+ if(!a.title.trim()||+a.score>+a.max)return alert(L('Check the title and marks.','शीर्षक और अंक जाँचें।'))
+ for(let f of ['s','p','repeat','minutes','score','max'])if(f in a)a[f]=+a[f]
+ const obj={...i,...a,k,id:clone||!id?uid():id,level:clone?0:i.level||0,done:clone?false:!!i.done}
+ if(id&&!clone)Object.assign(i,obj);else db.items.push(obj)
+ save();dialog.close();render();toast(L('Saved','सेव हुआ'))
  }
 }
-render()
-let minutes=25,left=1500,end=0,today=day()
-function tick(){
- if(day()!==today){today=day();render()}
- if(end)left=Math.max(0,Math.ceil((end-Date.now())/1000))
- if(!left)end=0
- $('clock').textContent=left?[Math.floor(left/60),left%60].map(x=>String(x).padStart(2,'0')).join(':'):'Done!'
- $('start').textContent=end?'Pause':left===minutes*60?'Start':left?'Resume':'Restart'
+function removeItem(id){if(confirm(L('Move to trash?','ट्रैश में डालें?'))){db.trash??=[];db.trash.push(find(id));db.items=db.items.filter(i=>i.id!==id);deck=deck.filter(x=>x!==id);save();dialog.close();render()}}
+function toggle(id){
+ let i=find(id);i.done=!i.done
+ if(i.done&&i.repeat&&!i.next){i.next=uid();db.items.push({...i,id:i.next,next:null,done:false,d:date(i.repeat===1?1:7,new Date(i.d+'T12:00'))})}
+ save();render()
 }
-$('start').onclick=()=>{if(!left)left=minutes*60;end=end?0:Date.now()+left*1000;tick()}
-$('reset').onclick=()=>{end=0;left=minutes*60;tick()}
-$('mode').onclick=()=>{minutes=minutes===25?5:25;$('mode').textContent=minutes===25?'5 min break':'25 min focus';$('reset').click()}
-setInterval(tick,250)
+function row(i){
+ let score=i.k===4?' · '+i.score+'/'+i.max+' ('+Math.round(100*i.score/i.max)+'%)':''
+ return '<article><div class=row>'+([0,1].includes(i.k)?btn(i.done?ico('check'):'○',call('toggle',i.id),i.done?'on icon':'icon'):'')+
+ '<div class=grow><div class=tag>'+(i.p===2?'★ ':'')+sub(i.s)+' · '+format(i.d)+score+(i.minutes?' · '+i.minutes+'m':'')+(i.repeat?' ↻':'')+'</div><b class="'+(i.done?'done':'')+'">'+esc(i.title)+'</b></div>'+icon('edit','edit('+i.k+",'"+i.id+"')",L('Edit','बदलें'))+'</div>'+
+ (i.body?'<details><summary>'+L('Details','विवरण')+'</summary><div class=pre>'+esc(i.body)+'</div></details>':'')+'</article>'
+}
+const filtered=()=>list(tab).filter(i=>(filter<0||i.s===filter)&&(!chosen||i.d===chosen)&&(!status||(status===1?!i.done:status===2?i.done:due(i)))&&(i.title+' '+i.body).toLowerCase().includes(query.toLowerCase())).sort([byDate,(a,b)=>byDate(b,a),(a,b)=>b.p-a.p||byDate(a,b),(a,b)=>a.title.localeCompare(b.title)][sort])
+function filters(){
+ return '<div class=row><select class=grow aria-label="Subject" onchange="filter=+this.value;render()"><option value=-1>'+L('All subjects','सभी विषय')+'</option>'+subjectOpts(filter)+'</select><select class=grow aria-label="Sort" onchange="sort=+this.value;render()">'+options(L(['Earliest','Latest','Priority','A–Z'],['पहले','नवीनतम','प्राथमिकता','अक्षर क्रम']),sort)+'</select></div><input style="margin-top:9px" type=search placeholder="'+L('Search titles and notes','शीर्षक या नोट खोजें')+'" value="'+esc(query)+'" oninput="query=this.value;showList()">'
+}
+function results(){
+ const a=filtered(),done=a.filter(i=>i.done).length
+ return '<div class=pre><small>'+a.length+L(' entries',' प्रविष्टियाँ')+(tab===0?' · '+sum(a.filter(i=>!i.done).map(i=>i.minutes))+L(' min left',' मिनट बाकी'):'')+(tab===1?' · '+done+L(' complete',' पूरे'):'')+'</small></div>'+(tab===1?bar(done*100/(a.length||1)):'')+a.map(row).join('')+(!a.length?btn('+ '+kind(tab),'edit('+tab+')'):'')
+}
+function showList(){$('#entries').innerHTML=results();if($('#dueCount'))$('#dueCount').textContent=filtered().filter(due).length}
+function planner(){
+ return '<div class=row><h1 class=grow>'+L('Planner','योजना')+'</h1>'+btn(ico('plus')+kind(tab),'edit('+tab+')','primary')+'</div><div class=tabs>'+kinds.slice(0,5).map((_,i)=>btn(kind(i),'go(1,'+i+')',i===tab?'on':'')).join('')+'</div>'+
+ '<div class=split><div>'+filters()+(tab<2?'<div class=tabs>'+L(['All','Open','Done','Due'],['सभी','बाकी','पूरे','आज तक']).map((x,i)=>btn(x,'status='+i+';render()',status===i?'on':'')).join('')+'</div>':'')+
+ (chosen?btn(chosen+' ×',"chosen='';render()"):'')+'<div id=entries>'+results()+'</div></div>'+calendar()+'</div>'
+}
+function calendar(){
+ let m=new Date();m.setDate(1);m.setMonth(m.getMonth()+month)
+ let first=m.getDay(),count=new Date(m.getFullYear(),m.getMonth()+1,0).getDate()
+ return '<section><div class=row>'+btn('‹','month--;render()')+'<b class=grow>'+m.toLocaleDateString(L('en-IN','hi-IN'),{month:'long',year:'numeric'})+'</b>'+btn('›','month++;render()')+'</div><div class=cal>'+L(['S','M','T','W','T','F','S'],['र','सो','मं','बु','गु','शु','श']).map(x=>'<small>'+x+'</small>').join('')+'<i></i>'.repeat(first)+Array.from({length:count},(_,j)=>{
+ let d=date(j,new Date(m));return btn(j+1,"chosen='"+d+"';render()",(chosen===d||!chosen&&today()===d?'on ':'')+(list(tab).some(i=>i.d===d)?'dot':''))
+ }).join('')+'</div>'+btn(L('This month','इस महीने'),"month=0;chosen='';render()",'flat')+'</section>'
+}
+function searchAll(){pop(L('Search everything','खोजें'),'<input id=lookup type=search><div id=found></div>');$('#lookup').oninput=e=>{$('#found').innerHTML=db.items.filter(i=>(sub(i.s)+' '+i.title+' '+i.body).toLowerCase().includes(e.target.value.toLowerCase())).slice(0,40).map(i=>'<div>'+btn(kind(i)+' · '+esc(i.title),'edit('+i.k+",'"+i.id+"')",'flat')+'</div>').join('')};$('#lookup').focus()}
+function review(){
+ tab=5
+ const i=find(deck[0])
+ if(i)return '<div class=row><h1 class=grow>'+L('Recall','अभ्यास')+'</h1>'+btn(L('Finish','समाप्त'),'go(2)')+'</div><section><span class=cap>'+sub(i.s)+' · '+deck.length+L(' left',' बाकी')+'</span><h2 class=pre>'+esc(i.title)+'</h2>'+(flipped?'<div class=pre>'+esc(i.body||L('Check your notes before rating.','उत्तर अपने नोट्स में जाँचें।'))+'</div><div class=row>'+L(['Again','Hard','Good','Easy'],['फिर','कठिन','सही','आसान']).map((x,j)=>btn(x+(j?' · '+gap(i,j)+L('d',' दिन'):''),'rate('+j+')',j===2?'primary':'')).join('')+'</div>':btn(L('Reveal answer','उत्तर देखें'),'flipped=true;render()','primary'))+'</section>'
+ let a=filtered()
+ return '<div class=row><h1 class=grow>'+L('Review','दोहराएँ')+'</h1>'+btn('+ '+kind(5),'edit(5)','primary')+'</div><section><h2><span id=dueCount>'+a.filter(due).length+'</span>'+L(' due now',' कार्ड बाकी')+'</h2><div class=tabs>'+btn(L('Start review','शुरू करें'),'begin(false)','primary')+btn(L('Shuffle all','सभी मिलाएँ'),'begin(true)')+btn(L('Example deck','उदाहरण'),'examples()')+'</div><small>'+L('Use the filters below to pick your deck.','नीचे विषय और कार्ड चुनें।')+'</small></section>'+filters()+'<div id=entries>'+results()+'</div>'
+}
+function begin(all){
+ deck=filtered().filter(i=>all||due(i)).map(i=>i.id)
+ if(!deck.length)return toast(L('No matching cards due','अभी कोई कार्ड बाकी नहीं'))
+ if(all)for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+ flipped=false;session=0;render()
+}
+function gap(i,j){return [0,1,[1,3,7,14,30,60][i.level],[3,7,14,30,60,90][i.level]][j]}
+function rate(j){
+ const i=find(deck.shift());i.d=date(gap(i,j));i.level=Math.max(0,Math.min(5,j===0?0:i.level+j-1))
+ if(!j)deck.push(i.id)
+ db.logs.push({kind:'review',s:i.s,d:today(),value:1,rating:j});session++;flipped=false;save();render()
+ if(!deck.length)toast(session+L(' answers reviewed',' उत्तर जाँचे'))
+}
+function examples(){
+ const samples=[[0,'Molarity vs molality?','Molarity = moles of solute per litre of solution. Molality = moles of solute per kilogram of solvent.'],[0,'Which changes with temperature, molarity or molality?','Molarity can change because volume can change. Molality stays fixed for unchanged masses.'],[1,'State Ohm’s law.','At constant physical conditions, V = IR for an ohmic conductor.'],[1,'SI unit of capacitance?','Farad (F), equal to one coulomb per volt.'],[2,'What is a codon?','A sequence of three nucleotides in mRNA specifying an amino acid or a stop signal.'],[2,'Where does translation occur?','On ribosomes.'],[3,'Differentiate sin x with respect to x.','cos x, with x in radians.'],[3,'When is a square matrix invertible?','When its determinant is nonzero.'],[4,'उपमा अलंकार का उदाहरण?','उसका मुख चाँद जैसा है। यहाँ मुख की तुलना चाँद से की गई है।'],[4,'करुण रस का स्थायी भाव क्या है?','शोक।'],[5,'Change to passive voice: Students solve problems.','Problems are solved by students.'],[5,'What is a metaphor?','A direct figurative identification, such as “Time is a thief.”']]
+ for(let [s,title,body] of samples)if(!list(5).some(i=>i.title===title))db.items.push({id:uid(),k:5,s,title,body,d:today(),p:1,level:0})
+ resetView();save();render();toast(L('Example cards ready','कार्ड तैयार'))
+}
+function manual(){
+ pop(L('Log study time','पढ़ाई दर्ज करें'),'<form id=manual>'+select(L('Subject','विषय'),'s',subjectOpts(db.subject))+num(L('Minutes','मिनट'),'value',25,1440)+dateField(today())+submit()+'</form>')
+ $('#manual').onsubmit=e=>{e.preventDefault();let a=formData(e.target);if(a.d>today())return alert(L('Choose today or earlier','आज या पहले की तारीख चुनें'));db.logs.push({...a,s:+a.s,value:+a.value,kind:'focus'});save();dialog.close();render()}
+}
+function insights(){
+ const a=db.logs.filter(i=>days(i.d)>-statPeriod&&i.d<=today()),mins=a.filter(i=>i.kind==='focus'),revs=a.filter(i=>i.kind==='review'),total=sum(mins.map(i=>i.value)),scores=list(4).filter(i=>days(i.d)>-statPeriod&&i.d<=today())
+ const history=new Set(db.logs.map(i=>i.d));let streak=0,offset=history.has(today())?0:1
+ while(history.has(date(-streak-offset)))streak++
+ const chart=(n,title)=>{
+ let vals=Array.from({length:statPeriod},(_,i)=>log(n,date(i+1-statPeriod)))
+ return '<section><h2>'+title+'</h2><div class=chart>'+vals.map((v,i)=>'<div title="'+date(i+1-statPeriod)+' · '+v+'">'+(statPeriod===7?v:'')+'<i style="height:'+Math.round(104*v/Math.max(1,...vals))+'px"></i>'+(statPeriod===7?date(i+1-statPeriod).slice(-2):'')+'</div>').join('')+'</div><small>'+format(date(1-statPeriod))+' — '+format(today())+'</small></section>'
+ }
+ return '<h1>'+L('Insights','आँकड़े')+'</h1><div class=tabs>'+[7,30].map(n=>btn(n+L(' days',' दिन'),'statPeriod='+n+';render()',n===statPeriod?'on':'')).join('')+btn('+ '+L('Log time','समय'),'manual()')+'</div>'+
+ stats([[L('Minutes','मिनट'),total],[L('Reviews','दोहराव'),revs.length],[L('Streak','लगातार दिन'),streak]])+
+ '<div class=split><div>'+chart('focus',L('Focus minutes','पढ़ाई के मिनट'))+chart('review',L('Card ratings','कार्ड अभ्यास'))+'</div><div><section><h2>'+L('By subject','विषयवार')+'</h2>'+subjects.map((_,s)=>{
+ let f=sum(mins.filter(i=>i.s===s).map(i=>i.value)),c=list(1).filter(i=>i.s===s),r=scores.filter(i=>i.s===s)
+ return '<div class=pre><b>'+sub(s)+'</b> · '+f+' min'+bar(f*100/(total||1))+'<small>'+c.filter(i=>i.done).length+'/'+c.length+' '+kind(1)+(r.length?' · '+L('Avg','औसत')+' '+Math.round(sum(r.map(i=>100*i.score/i.max))/r.length)+'%':'')+'</small></div>'
+ }).join('')+'</section><section><h2>'+L('Review breakdown','अभ्यास का विवरण')+'</h2>'+L(['Again','Hard','Good','Easy'],['फिर','कठिन','सही','आसान']).map((x,i)=>'<p>'+x+' · '+revs.filter(r=>r.rating===i).length+'</p>').join('')+'</section></div></div><details><summary>'+L('Study log','पढ़ाई का रिकॉर्ड')+'</summary>'+db.logs.map((i,j)=>i.kind==='focus'?'<div class="line row"><span class=grow>'+i.d+' · '+sub(i.s)+' · '+i.value+' min</span>'+icon('close','deleteLog('+j+')',L('Delete','हटाएँ'))+'</div>':'').reverse().join('')+'</details>'
+}
+function deleteLog(j){if(confirm(L('Remove session?','सत्र हटाएँ?'))){db.logs.splice(j,1);save();render()}}
+function settings(){
+ pop(L('Preferences','सेटिंग्स'),'<form id=prefs><label>'+L('Display name','नाम')+'<input name=name maxlength=30 value="'+esc(db.name)+'"></label>'+select(L('Language','भाषा'),'lang',options(['English','हिन्दी'],+db.lang))+num(L('Daily goal in minutes','दैनिक लक्ष्य मिनट'),'goal',db.goal,1440)+num(L('Focus minutes','पढ़ाई मिनट'),'focus',db.focus,180)+num(L('Short break','छोटा विराम'),'short',db.short,60)+num(L('Long break','लंबा विराम'),'long',db.long,120)+select(L('End sound','सत्र की ध्वनि'),'sound',options(L(['Off','On'],['बंद','चालू']),+db.sound))+submit()+'</form>')
+ $('#prefs').onsubmit=e=>{e.preventDefault();let a=formData(e.target);for(let k in a)db[k]=k==='name'?a[k]:['lang','sound'].includes(k)?!!+a[k]:+a[k];save();dialog.close();render()}
+}
+function download(name,text,type='text/plain'){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function backup(){download('StudyForge-'+today()+'.json',JSON.stringify({...db,clock:null},null,2),'application/json')}
+function valid(x){
+ const range=(v,max)=>Number.isInteger(v)&&v>=0&&v<=max
+ const goodDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)&&date(0,new Date(d+'T12:00'))===d
+ const items=[...x.items,...x.trash||[]]
+ return x.v===2&&(!x.scratch||typeof x.scratch==='string')&&Array.isArray(x.items)&&Array.isArray(x.logs)&&(!x.trash||Array.isArray(x.trash))&&typeof x.name==='string'&&range(x.subject,5)&&['goal','focus','short','long'].every(k=>range(x[k],1440)&&x[k]>0)&&new Set(items.map(i=>i.id)).size===items.length&&items.every(i=>typeof i.id==='string'&&/^[a-z0-9]+$/.test(i.id)&&range(i.k,5)&&range(i.s,5)&&goodDate(i.d)&&typeof i.title==='string'&&typeof i.body==='string'&&range(i.p,2)&&(i.k!==0||range(i.minutes,1440)&&i.minutes>0)&&(i.k!==5||range(i.level,5))&&(i.k!==4||(Number.isFinite(i.max)&&i.max>0&&Number.isFinite(i.score)&&i.score>=0&&i.score<=i.max)))&&x.logs.every(i=>range(i.s,5)&&goodDate(i.d)&&range(i.value,1440)&&['focus','review'].includes(i.kind))
+}
+async function restore(file){
+ if(!file)return
+ try{const x=JSON.parse(await file.text());if(!valid(x))throw Error()
+ if(!confirm(L('Replace current data with this backup? Entries: ','मौजूदा डेटा बदलें? प्रविष्टियाँ ')+x.items.length))return
+ x.clock=null;localStorage.setItem(key,JSON.stringify(x));blocked=false;$('#warn').textContent='';db=x;mode=0;go(0);toast(L('Restored','डेटा वापस आ गया'))
+ }catch{alert(L('Could not restore. Check your backup and storage.','बैकअप और स्टोरेज जाँचें।'))}
+}
+function undoTrash(j){db.items.push(db.trash.splice(j,1)[0]);save();render()}
+function tools(){
+ return '<h1>'+L('Study tools','अध्ययन साधन')+'</h1><div class=split><div><section><h2>'+L('Session planner','सत्र योजना')+'</h2><form id=budget onsubmit="allocate(event)">'+num(L('Available minutes','कुल मिनट'),'minutes',90,1440)+submit().replace(L('Save','सेव करें'),L('Build schedule','योजना बनाएँ'))+'</form><div id=schedule></div></section>'+
+ '<section><h2>'+L('Target score','लक्ष्य अंक')+'</h2><form onsubmit="calcScore(event)">'+num(L('Total marks','कुल अंक'),'max',80)+num(L('Target %','लक्ष्य %'),'goal',90,100)+field(L('Already earned','मिले अंक'),'earned',0,'number','min=0')+submit().replace(L('Save','सेव करें'),L('Calculate','गणना'))+'</form><b id=answer></b></section></div><div>'+
+ '<section><h2>'+L('Data & backup','डेटा और बैकअप')+'</h2><p class=pre>'+L('Saved in this browser only. Back up before switching devices. Timer state is excluded.','डेटा इसी ब्राउज़र में है। डिवाइस बदलने से पहले बैकअप लें। टाइमर शामिल नहीं है।')+'</p><div class=tabs>'+btn(L('Export JSON','बैकअप लें'),'backup()','primary')+btn(L('Export log CSV','CSV डाउनलोड'),"exportLog()")+'</div><label>'+L('Restore JSON backup','बैकअप वापस लाएँ')+'<input type=file accept=".json" onchange="restore(this.files[0]);this.value=\'\'"></label></section>'+
+ '<details><summary>'+L('Trash','ट्रैश')+' · '+(db.trash||[]).length+'</summary>'+(db.trash||[]).map((i,j)=>'<div class=line>'+esc(i.title)+' '+btn(L('Restore','वापस लाएँ'),'undoTrash('+j+')','flat')+'</div>').join('')+'</details>'+
+ '<section><h2>'+L('Scratchpad','रफ़ नोट्स')+'</h2><textarea aria-label="Scratchpad" oninput="db.scratch=this.value;save()">'+esc(db.scratch)+'</textarea>'+btn(L('Download notes','नोट्स डाउनलोड'),"download('Notes.txt',db.scratch||'')")+'</section>'+btn(L('Preferences','सेटिंग्स'),'settings()')+'</div></div>'
+}
+function exportLog(){download('StudyLog.csv','Date,Subject,Type,Minutes or count,Rating\n'+db.logs.map(i=>[i.d,subjects[i.s],i.kind,i.value,['Again','Hard','Good','Easy'][i.rating]||''].join(',')).join('\n'),'text/csv')}
+function calcScore(e){e.preventDefault();let a=formData(e.target),n=Math.ceil(a.max*a.goal/100);$('#answer').textContent=+a.earned>+a.max?L('Check marks','अंक जाँचें'):n+'/'+a.max+' · '+Math.max(0,n-a.earned)+L(' more marks needed',' अंक और चाहिए')}
+function allocate(e){
+ e.preventDefault();let left=+formData(e.target).minutes,elapsed=0,out='',block=0
+ const line=(s,n)=>{out+='<div class=line>+'+elapsed+' min · '+esc(s)+' · '+n+' min</div>';left-=n;elapsed+=n}
+ for(let i of list(0).filter(i=>!i.done).sort(byDate)){
+ let n=i.minutes
+ while(n&&left>0){
+ if(block===db.focus){if(left<=db.short){left=0;break}line(L('Break','विराम'),db.short);block=0}
+ let m=Math.min(n,left,db.focus-block);line(i.title,m);n-=m;block+=m
+ }}
+ $('#schedule').innerHTML=out||L('Add a task in Plan first.','पहले काम जोड़ें।')
+}
+mode=db.clock?.mode||0
+save();render();tick();setInterval(tick,500)
 </script></html>
